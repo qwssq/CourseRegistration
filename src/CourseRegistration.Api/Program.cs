@@ -26,6 +26,8 @@ await using (var scope = app.Services.CreateAsyncScope())
     }
 }
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseSwagger();
 app.UseSwaggerUI();
 app.MapControllers();

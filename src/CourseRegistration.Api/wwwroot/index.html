@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <meta name="description" content="Выберите учебный курс и запишитесь онлайн.">
+  <title>Курсы — учиться проще</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="На главную">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+      <span>точка<span class="brand-accent">.</span>роста</span>
+    </a>
+    <nav class="main-nav" aria-label="Главная навигация">
+      <a class="nav-active" href="#catalog">Курсы</a>
+      <a href="#about">Как это работает</a>
+    </nav>
+    <a class="nav-cta" href="#catalog">Выбрать курс <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero page-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Учёба, которая двигает вперёд</div>
+        <h1>Новый навык.<br><span>Новые возможности.</span></h1>
+        <p class="hero-text">Выбери курс, который давно хотелось пройти. Мы поможем начать — спокойно, в своём темпе и с понятной целью.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#catalog">Смотреть курсы <span aria-hidden="true">↓</span></a>
+          <div class="hero-note"><span class="note-icon">✳</span><span>Места ограничены,<br>группы небольшие</span></div>
+        </div>
+        <div class="hero-proof"><div class="proof-avatars"><span>А</span><span>М</span><span>Е</span><span>+</span></div><span>Начни с одного занятия</span></div>
+      </div>
+      <div class="hero-art" aria-label="Иллюстрация к обучению">
+        <div class="art-grid"></div>
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-sun"><span>учись<br>с интересом</span><i>✳</i></div>
+        <div class="art-chip chip-top"><span class="chip-symbol">⌘</span><span><b>Код</b><small>от идеи до проекта</small></span></div>
+        <div class="art-chip chip-bottom"><span class="chip-symbol chip-symbol-lime">↗</span><span><b>Твой темп</b><small>маленькие шаги каждый день</small></span></div>
+        <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div>
+        <div class="art-caption">01 <span>РАСТИ И ПРОБОВАТЬ</span></div>
+      </div>
+    </section>
+
+    <section class="stats-strip page-wrap" aria-label="Статистика курсов">
+      <div class="stat-item"><span class="stat-icon stat-violet">✳</span><div><strong id="stat-courses">—</strong><span>курса в каталоге</span></div></div>
+      <div class="stat-item"><span class="stat-icon stat-lime">＋</span><div><strong id="stat-places">—</strong><span>свободных мест</span></div></div>
+      <div class="stat-item"><span class="stat-icon stat-peach">↗</span><div><strong id="stat-enrolled">—</strong><span>участников уже учатся</span></div></div>
+      <div class="stat-message">Хорошее время,<br><em>чтобы начать.</em></div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span> Каталог</div><h2>Найди своё <span>направление</span></h2></div>
+          <p>Посмотри, что сейчас открыто для записи.<br>Выбрать можно за пару минут.</p>
+        </div>
+        <div class="catalog-tools">
+          <div class="filter-tabs" role="group" aria-label="Фильтр курсов">
+            <button class="filter-tab is-active" data-filter="all" type="button">Все курсы <span id="count-all">0</span></button>
+            <button class="filter-tab" data-filter="available" type="button">Есть места</button>
+            <button class="filter-tab" data-filter="upcoming" type="button">Скоро старт</button>
+          </div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="Найти курс..." aria-label="Найти курс"></label>
+        </div>
+        <div id="course-grid" class="course-grid" aria-live="polite">
+          <div class="loading-card"><span class="loader"></span> Загружаем курсы…</div>
+        </div>
+        <div id="empty-state" class="empty-state" hidden><span>⌕</span><h3>Ничего не нашлось</h3><p>Попробуй изменить запрос или фильтр.</p><button id="reset-filters" class="text-button" type="button">Сбросить фильтры</button></div>
+        <div id="load-error" class="load-error" hidden><span>Не получилось загрузить каталог.</span><button id="retry-load" class="text-button" type="button">Попробовать ещё раз</button></div>
+      </div>
+    </section>
+
+    <section class="about-section page-wrap" id="about">
+      <div class="about-card">
+        <div class="about-left"><div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Просто начать</div><h2>Три шага —<br><span>и ты в деле.</span></h2><p>Никаких сложных форм и долгого ожидания. Выбери курс, оставь имя — место за тобой.</p><a class="button button-lime" href="#catalog">Выбрать курс <span aria-hidden="true">↗</span></a></div>
+        <div class="steps-list">
+          <div class="step-row"><span class="step-number">01</span><div><strong>Выбери направление</strong><p>Сравни даты и свободные места</p></div><span class="step-arrow">↗</span></div>
+          <div class="step-row"><span class="step-number">02</span><div><strong>Запишись на курс</strong><p>Только имя — и готово</p></div><span class="step-arrow">↗</span></div>
+          <div class="step-row"><span class="step-number">03</span><div><strong>Начни учиться</strong><p>Первый шаг уже сделан</p></div><span class="step-arrow">✳</span></div>
+        </div>
+        <div class="about-decoration" aria-hidden="true">✳</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer page-wrap"><a class="brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>точка<span class="brand-accent">.</span>роста</span></a><span>Учись новому. Создавай своё.</span><a href="/swagger" target="_blank" rel="noreferrer">API проекта <span aria-hidden="true">↗</span></a><span class="footer-year">© 2026</span></footer>
+
+  <dialog id="register-dialog" class="register-dialog">
+    <form id="register-form" class="dialog-card">
+      <button class="dialog-close" type="button" aria-label="Закрыть">×</button>
+      <div class="dialog-icon">✳</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Запись на курс</div>
+      <h2 id="dialog-course-title">Отличный выбор!</h2>
+      <p class="dialog-date" id="dialog-course-date"></p>
+      <label class="name-label" for="student-name">Как тебя зовут?</label>
+      <input id="student-name" name="studentName" type="text" placeholder="Например, Анна Иванова" minlength="2" maxlength="100" required autocomplete="name">
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <button id="submit-registration" class="button button-dark dialog-submit" type="submit">Записаться <span aria-hidden="true">↗</span></button>
+      <p class="dialog-footnote">Нажимая кнопку, ты бронируешь место на курсе.</p>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

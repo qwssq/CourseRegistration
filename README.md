@@ -12,6 +12,7 @@ dotnet run --project src/CourseRegistration.Api
 ```
 
 Swagger UI: `http://localhost:5000/swagger` или адрес, который покажет `dotnet run`.
+Главная страница каталога: `http://localhost:5000/`.
 
 ## API
 
